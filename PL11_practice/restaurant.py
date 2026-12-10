@@ -1,50 +1,60 @@
-from dataclasses import dataclass
-from queue import Queue
+import time
+import asyncio
 from threading import Thread, Lock
 from concurrent.futures import ProcessPoolExecutor
-import asyncio
-import time
 
-@dataclass(frozen=True)
+
 class Order:
-    id: int
-    price: int
-    seconds: float
+    def __init__(self, id, price, seconds):
+        # TODO: implement this method or function.
+        pass
+
 
 class Restaurant:
     def __init__(self):
-        self.completed = []
-        self.revenue = 0
-        self.lock = Lock()
+        # TODO: implement this method or function.
+        pass
+
+    def cook_unsafe(self, order):
+        # TODO: implement this method or function.
+        pass
 
     def cook(self, order):
-        # TODO 1: simulate cooking, then update statistics under the lock.
-        raise NotImplementedError
+        # TODO: implement this method or function.
+        pass
 
     def sequential(self, orders):
-        # TODO 2: cook each order in sequence.
-        raise NotImplementedError
+        # TODO: implement this method or function.
+        pass
 
-    def worker(self, queue):
-        # TODO 3: take orders until None; call task_done for every item.
-        raise NotImplementedError
+    def one_thread_per_order(self, orders, safe):
+        # TODO: implement this method or function.
+        pass
+
+    def worker(self):
+        # TODO: implement this method or function.
+        pass
 
     def concurrent(self, orders, workers=3):
-        # TODO 4: validate workers, fill queue, start and join workers.
-        raise NotImplementedError
+        # TODO: implement this method or function.
+        pass
+
 
 async def deliver(order):
-    # TODO 5: wait asynchronously for order.seconds and return order.id.
-    raise NotImplementedError
+    # TODO: implement this method or function.
+    pass
+
 
 async def deliver_all(orders):
-    # TODO 6: run deliveries concurrently, return IDs in input order.
-    raise NotImplementedError
+    # TODO: implement this method or function.
+    pass
+
 
 def branch_total(orders):
-    # TODO 7: return sum of order prices for one branch.
-    raise NotImplementedError
+    # TODO: implement this method or function.
+    pass
+
 
 def all_branches(branches):
-    # TODO 8: use a process pool to calculate each branch total.
-    raise NotImplementedError
+    # TODO: implement this method or function.
+    pass
