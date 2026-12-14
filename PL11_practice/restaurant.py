@@ -1,35 +1,64 @@
 import time
 import asyncio
-from threading import Thread, Lock
+import threading
 from concurrent.futures import ProcessPoolExecutor
 
 
 class Order:
     def __init__(self, id, price, seconds):
-        # TODO: implement this method or function.
-        pass
+        self.id = id 
+        self.price = price
+        self.seconds = seconds
 
 
 class Restaurant:
     def __init__(self):
-        # TODO: implement this method or function.
-        pass
+        self.completed = [] 
+        self.pending = []
+        self.revenue = 0
+        self.lock = threading.Lock()
 
     def cook_unsafe(self, order):
-        # TODO: implement this method or function.
-        pass
+        time.sleep(order.seconds)
+        revenue = order.price 
+        time.sleep(0.01) 
+
+        self.revenue += revenue 
+        self.revenue += order.price
+
+        self.completed.append(order.id)
 
     def cook(self, order):
-        # TODO: implement this method or function.
-        pass
+        acquired = self.lock.acquire(blocking=True)
+        
+        if acquired:
+            try:
+                time.sleep(order.seconds)
+                self.revenue += order.price 
+                self.completed.append(order.id)        
+            finally:
+                self.lock.release()
+        else:
+            print("Could not acquire lock.")
 
     def sequential(self, orders):
-        # TODO: implement this method or function.
-        pass
+        for order in orders:
+          self.cook(order)
 
     def one_thread_per_order(self, orders, safe):
-        # TODO: implement this method or function.
-        pass
+        threads = [] 
+        
+        for order in orders:
+            if safe:
+                t = threading.Thread(target=self.cook(order))
+            else:
+                t = threading.Thread(target=self.cook_unsafe(order))
+
+            threads.append(t)
+            t.start()    
+        
+        for thread in threads:
+            thread.join()
 
     def worker(self):
         # TODO: implement this method or function.
