@@ -2,7 +2,8 @@ name: PL11 Practice Tests
 
 on:
   push:
-
+      - 'PL11_practice/**'
+      - '.github/workflows/tests.yml'
 jobs:
   test:
     runs-on: ubuntu-latest
