@@ -1,0 +1,8 @@
+*.so
+*.o
+*.dll
+*.dylib
+_native.c
+__pycache__/
+.venv/
+build/
