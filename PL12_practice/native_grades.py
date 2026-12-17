@@ -46,14 +46,14 @@ def validate_grades(values):
 
     for grade in values:
         if type(grade) != int or grade < 0 or grade > 100:
-            raise valueError("Invalid grade")
+            raise ValueError("Invalid grade")
 
 
 def analyze(values):
 
     validate_grades(values)
 
-    if len(Values) == 0:
+    if len(values) == 0:
         raise ValueError("Empty list")
 
     ArrayType = c.c_int * len(values)
