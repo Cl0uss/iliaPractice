@@ -22,4 +22,4 @@ jobs:
       - name: Install CFFI
         run: python -m pip install cffi setuptools
       - name: Compile and test C and Python code
-        run: python interoperability/test.py
+        run: python PL12_practice/test.py
